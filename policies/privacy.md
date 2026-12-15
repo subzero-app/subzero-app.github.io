@@ -2,7 +2,7 @@
 
 **Effective Date:** 15 December 2026  
 **Application:** subZero (`au.com.openwall.subzero`)  
-**Developer:** Openwall (`https://subzero.openwall.com.au/privacy`)
+**Canonical URL:** [subZero Privacy Policy](https://subzero.openwall.com.au/policies/privacy)
 
 subZero is an independent, privacy-first, offline-by-default Android companion
 app for NextGen Zero Motorcycles. subZero is not affiliated with or endorsed by
@@ -150,5 +150,6 @@ document.
 
 For privacy questions or requests regarding subZero, contact Openwall at:
 
-- **Email:** `privacy@openwall.com.au`
-- **Website:** `https://subzero.openwall.com.au/`
+- **Support Forum:** [subZero Discussions on GitHub](https://github.com/subzero-app/subzero-app.github.io/discussions)
+- **Bug Tracker:** [subZero Issue Tracker on GitHub](https://github.com/subzero-app/subzero-app.github.io/issues)
+- **Website:** [https://subzero.openwall.com.au/](https://subzero.openwall.com.au/)
