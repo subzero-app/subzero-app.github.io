@@ -1,2 +1,4 @@
 name: ""
 title: null
+plugins:
+  - jekyll-redirect-from
