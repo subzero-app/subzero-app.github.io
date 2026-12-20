@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F2F6FA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D0E12" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="subZero — Independent, privacy-first, 100% offline-by-default companion app for Zero Motorcycles (Gen3+).">
+  <title>subZero — a companion app you deserve!</title>
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ========================================================================
+       Ambient Background Gallery of Colorized Zero Motorcycle Models
+       (Pure CSS3 crossfade; see docs/website-guide.md to add/update models)
+       ======================================================================== -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-spotlight"></div>
+    <div class="bg-bikes">
+      <!-- BIKE_GALLERY_START -->
+      <figure class="bg-slide">
+        <img src="assets/bikes/srf.webp" alt="" width="1360" height="850" decoding="async">
+      </figure>
+      <figure class="bg-slide">
+        <img src="assets/bikes/dsrx.webp" alt="" width="1360" height="886" loading="lazy" decoding="async">
+      </figure>
+      <figure class="bg-slide">
+        <img src="assets/bikes/s.webp" alt="" width="1360" height="850" loading="lazy" decoding="async">
+      </figure>
+      <figure class="bg-slide">
+        <img src="assets/bikes/ds.webp" alt="" width="1360" height="886" loading="lazy" decoding="async">
+      </figure>
+      <figure class="bg-slide">
+        <img src="assets/bikes/xe.webp" alt="" width="1360" height="996" loading="lazy" decoding="async">
+      </figure>
+      <figure class="bg-slide">
+        <img src="assets/bikes/xb.webp" alt="" width="1360" height="1030" loading="lazy" decoding="async">
+      </figure>
+      <figure class="bg-slide">
+        <img src="assets/bikes/ls1.webp" alt="" width="1360" height="1018" loading="lazy" decoding="async">
+      </figure>
+      <!-- BIKE_GALLERY_END -->
+    </div>
+    <div class="bg-scrim"></div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#" aria-label="subZero home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-dark.svg" type="image/svg+xml">
+          <img class="brand-logo" src="assets/brand/logo-light.svg" alt="subZero" width="200" height="103">
+        </picture>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#models">Models</a>
+        <a href="#privacy">Privacy</a>
+        <a class="header-cta" href="#get-subzero">Get App</a>
+      </nav>
+
+      <div class="header-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>100% Offline Core</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ======================================================================
+         Hero Section
+         ====================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">A True Companion</p>
+
+          <h1 class="hero-title">
+            Unleash your <span class="accent">Zero</span>.
+          </h1>
+
+          <p class="hero-slogan">A companion app you deserve!</p>
+
+          <p class="hero-lead">
+            <strong>subZero</strong> is an independent, privacy-first app engineered from the ground up
+            for Zero Motorcycles (Gen3+). Manage charging schedules, tune custom ride modes, bridge turn-by-turn
+            navigation onto your TFT dash, record rides, and inspect ECU black-box logs &mdash; completely offline,
+            with no trackers or third-party SDKs.  We should also mention that it is free with no ads. :)
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#get-subzero">
+              <span>Get subZero</span>
+              <svg class="btn-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                <path d="M8 3v9.5M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="btn btn-secondary" href="#features">
+              <span>Explore Features</span>
+              <svg class="btn-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                <path d="M8 3v9.5M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+
+          <ul class="hero-guarantees" aria-label="Core engineering guarantees">
+            <li>
+              <svg class="guarantee-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                <path d="M2.8 8.4l3.3 3.3 7.1-7.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>100% Offline by Default</span>
+            </li>
+            <li>
+              <svg class="guarantee-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                <path d="M2.8 8.4l3.3 3.3 7.1-7.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Zero Analytics or Ads</span>
+            </li>
+            <li>
+              <svg class="guarantee-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                <path d="M2.8 8.4l3.3 3.3 7.1-7.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Zero 3rd-Party SDKs</span>
+            </li>
+            <li>
+              <svg class="guarantee-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                <path d="M2.8 8.4l3.3 3.3 7.1-7.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Hardware Keystore Encrypted</span>
+            </li>
+          </ul>
+
+          <div class="model-stage-caption" aria-hidden="true">
+            <span class="model-stage-meta">Studio Backdrop:</span>
+            <div class="model-ticker">
+              <span>Zero SR/F &amp; SR/S &bull; Riviera Cyan</span>
+              <span>Zero DSR/X &amp; DSR &bull; Sage</span>
+              <span>Zero S &bull; Boardwalk Red</span>
+              <span>Zero DS &bull; Quicksand</span>
+              <span>Zero XE &bull; Storm Orange</span>
+              <span>Zero XB &bull; Seabright Blue</span>
+              <span>Zero LS1 &bull; Skyline Silver</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-phones">
+            <figure class="phone-frame hero-phone-primary">
+              <div class="phone-screen">
+                <picture>
+                  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/dashboard-dark.webp" type="image/webp">
+                  <img src="assets/screenshots/dashboard-light.webp" alt="subZero Live Dashboard showing a Riviera Cyan Zero SR/F at 84% state of charge" width="780" height="1688" decoding="async">
+                </picture>
+              </div>
+            </figure>
+
+            <figure class="phone-frame hero-phone-secondary" aria-hidden="true">
+              <div class="phone-screen">
+                <picture>
+                  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/ride-route-map-dark.webp" type="image/webp">
+                  <img src="assets/screenshots/ride-route-map-light.webp" alt="" width="780" height="1688" decoding="async">
+                </picture>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Core Architectural Pillars
+         ====================================================================== -->
+    <section class="section" aria-labelledby="pillars-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Why Riders Choose subZero</p>
+          <h2 id="pillars-heading" class="section-title">Built for ownership, reliability, and total transparency</h2>
+          <p class="section-subtitle">
+            Your motorcycle telemetry, VIN, and rides belong on your phone&mdash;not in a third-party marketing cloud.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-heading">
+              <svg class="pillar-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <path d="M7 7l10 10-5 5V2l5 5L7 17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <h3>Direct BLE Link</h3>
+            </div>
+            <p>
+              Talks directly to the Main Bike Board over Telit Terminal I/O BLE with link-layer auto-reconnect,
+              credit flow control, and instant wake-up when you turn the key.
+            </p>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-heading">
+              <svg class="pillar-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+              </svg>
+              <h3>Offline-First by Design</h3>
+            </div>
+            <p>
+              No cloud connected accounts required. Core bike controls, ride recording, dash navigation, fault checks,
+              and binary log decoding work in an underground garage or mountain pass with airplane mode on.
+            </p>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-heading">
+              <svg class="pillar-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <path d="M12 3L2 8l10 5 10-5-10-5zM2 12l10 5 10-5M2 16l10 5 10-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <h3>Pure Engineering</h3>
+            </div>
+            <p>
+              Minimalist, well-crafted native software built strictly on standard platform APIs &mdash; zero
+              third-party runtime libraries, no WebViews, adaptive dark/light themes, and nothing bundled beyond
+              core bike functionality.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Feature Highlights & Screenshots
+         (See docs/website-guide.md for quick instructions on updating entries)
+         ====================================================================== -->
+    <section id="features" class="section" aria-labelledby="features-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Application Walkthrough</p>
+          <h2 id="features-heading" class="section-title">Every NextGen capability in one clean dashboard</h2>
+          <p class="section-subtitle">
+            Screenshots below automatically switch between subZero&rsquo;s <strong>Electric Dark</strong> and
+            <strong>Glacier Light</strong> themes to match your browser preference.
+          </p>
+        </div>
+
+        <div class="features-list">
+          <!-- FEATURES_LIST_START -->
+
+          <!-- FEATURE_START: dashboard -->
+          <article class="feature-showcase" id="feature-dashboard">
+            <div class="feature-content">
+              <div class="feature-badges">
+                <span class="badge">Dashboard</span>
+                <span class="badge badge-green">100% Offline</span>
+              </div>
+              <h3 class="feature-title">Live Telemetry Dashboard &amp; Factory Artwork</h3>
+              <p class="feature-summary">
+                See everything your motorcycle is doing the moment it connects over Bluetooth Low Energy, paired
+                with a high-resolution studio silhouette rendered in your bike&rsquo;s exact factory paint finish.
+              </p>
+              <ul class="feature-points">
+                <li>Real-time State of Charge, charging power (kW), estimated time to target, and armed/key status.</li>
+                <li>Odometer, lifetime energy, average Wh/km efficiency, MBB/BMS firmware revisions, and clock drift sync.</li>
+                <li>Remembers your motorcycle across sessions with background auto-connect and custom bike nicknames.</li>
+              </ul>
+            </div>
+            <div class="feature-media">
+              <figure class="phone-frame">
+                <div class="phone-screen">
+                  <picture>
+                    <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/dashboard-dark.webp" type="image/webp">
+                    <img src="assets/screenshots/dashboard-light.webp" alt="Dashboard screen showing live 84% SoC, 6.6 kW charge rate, odometer, and factory Riviera Cyan SR/F illustration" width="780" height="1688" loading="lazy" decoding="async">
+                  </picture>
+                </div>
+              </figure>
+              <span class="feature-caption">Dashboard &bull; Live BLE Telemetry</span>
+            </div>
+          </article>
+          <!-- FEATURE_END: dashboard -->
+
+          <!-- FEATURE_START: scheduled-charge -->
+          <article class="feature-showcase" id="feature-scheduled-charge">
+            <div class="feature-content">
+              <div class="feature-badges">
+                <span class="badge">Battery &amp; Charging</span>
+                <span class="badge badge-green">100% Offline</span>
+              </div>
+              <h3 class="feature-title">Charge Target Limit &amp; 7-Day Scheduled Charging</h3>
+              <p class="feature-summary">
+                Protect long-term pack health and charge during off-peak utility windows with precision 1% target
+                steps and half-hour weekly schedules stored directly on the bike.
+              </p>
+              <ul class="feature-points">
+                <li>Set any Charge Target between 30% and 95% SoC, or one-tap <strong>Charge Now Override</strong> before a long trip.</li>
+                <li>Configure independent 30-minute charge and plug-in deferral windows across all 7 days of the week.</li>
+                <li>Inspect true pack capacity (Wh) and cell balance directly from BMS telemetry.</li>
+              </ul>
+            </div>
+            <div class="feature-media">
+              <figure class="phone-frame">
+                <div class="phone-screen">
+                  <picture>
+                    <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/scheduled-charge-dark.webp" type="image/webp">
+                    <img src="assets/screenshots/scheduled-charge-light.webp" alt="Scheduled Charge screen showing Charge Now override, 85% target limit slider, and weekly charging schedule" width="780" height="1688" loading="lazy" decoding="async">
+                  </picture>
+                </div>
+              </figure>
+              <span class="feature-caption">Battery &bull; Target SoC &amp; Weekly Windows</span>
+            </div>
+          </article>
+          <!-- FEATURE_END: scheduled-charge -->
+
+          <!-- FEATURE_START: ride-route-map -->
+          <article class="feature-showcase" id="feature-rides">
+            <div class="feature-content">
+              <div class="feature-badges">
+                <span class="badge">Rides &amp; Maps</span>
+                <span class="badge badge-green">Offline .mbtiles Ready</span>
+              </div>
+              <h3 class="feature-title">Ride Capture, Route Replay &amp; Telemetry Charts</h3>
+              <p class="feature-summary">
+                Record every ride locally from your motorcycle&rsquo;s BLE telemetry stream (with optional phone GPS
+                fallback), then scrub and replay every corner, acceleration pull, and regen zone.
+              </p>
+              <ul class="feature-points">
+                <li>Color-graded GPS route canvas for Speed, Lean Angle, Power/Regen, and SoC with automatic peak pins.</li>
+                <li>Works 100% offline with local coordinate grids or imported <code>.mbtiles</code> maps, plus optional OpenStreetMap tiles.</li>
+                <li>Export single or bulk rides to JSON, GPX, or CSV with start/end home-zone privacy trimming.</li>
+              </ul>
+            </div>
+            <div class="feature-media">
+              <figure class="phone-frame">
+                <div class="phone-screen">
+                  <picture>
+                    <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/ride-route-map-dark.webp" type="image/webp">
+                    <img src="assets/screenshots/ride-route-map-light.webp" alt="Full-screen Ride Route Map showing color-graded speed polyline, peak telemetry pins, and interactive 2x replay scrubber" width="780" height="1688" loading="lazy" decoding="async">
+                  </picture>
+                </div>
+              </figure>
+              <span class="feature-caption">Rides &bull; Interactive Route &amp; Telemetry Replay</span>
+            </div>
+          </article>
+          <!-- FEATURE_END: ride-route-map -->
+
+          <!-- FEATURE_START: ride-modes -->
+          <article class="feature-showcase" id="feature-ride-modes">
+            <div class="feature-content">
+              <div class="feature-badges">
+                <span class="badge">Toolbox</span>
+                <span class="badge badge-green">100% Offline</span>
+              </div>
+              <h3 class="feature-title">Custom Ride Modes &amp; Regen Tuning</h3>
+              <p class="feature-summary">
+                Compare factory Rain, Eco, Standard, Sport, and Canyon profiles side-by-side and dial in custom
+                drivetrain response tailored to your roads and riding style.
+              </p>
+              <ul class="feature-points">
+                <li>Tune top speed, peak torque %, power %, neutral coast regen %, and brake-switch regen %.</li>
+                <li>Select Bosch MTC traction control mode (Street, Sport, Rain, Off-Road, or Off) and TFT dash ring colour.</li>
+                <li>Clone any factory preset as a starting point and write safely when the motorcycle is unarmed.</li>
+              </ul>
+            </div>
+            <div class="feature-media">
+              <figure class="phone-frame">
+                <div class="phone-screen">
+                  <picture>
+                    <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/ride-modes-dark.webp" type="image/webp">
+                    <img src="assets/screenshots/ride-modes-light.webp" alt="Ride Modes screen showing 5 riding mode slots including active Custom slot with tuned torque, power, and regen percentages" width="780" height="1688" loading="lazy" decoding="async">
+                  </picture>
+                </div>
+              </figure>
+              <span class="feature-caption">Toolbox &bull; Ride Mode Profiles</span>
+            </div>
+          </article>
+          <!-- FEATURE_END: ride-modes -->
+
+          <!-- FEATURE_START: navigation -->
+          <article class="feature-showcase" id="feature-navigation">
+            <div class="feature-content">
+              <div class="feature-badges">
+                <span class="badge">Navigation Bridge</span>
+                <span class="badge badge-green">Works with Any Map App</span>
+              </div>
+              <h3 class="feature-title">Turn-by-Turn TFT Dashboard Navigation</h3>
+              <p class="feature-summary">
+                Keep your phone in your pocket and still see crisp turn-by-turn maneuver arrows, distances, and
+                next-road names right on your motorcycle&rsquo;s factory TFT instrument cluster.
+              </p>
+              <ul class="feature-points">
+                <li>Bridges notifications from OsmAnd+, Google Maps, Organic Maps, Kurviger, or any supported navigation app over BLE.</li>
+                <li>Interactive <strong>Learn Mode</strong> captures live notification templates and lets you map all 44 dash maneuver icons.</li>
+                <li>Import/export rule sets as JSON and verify dash rendering anytime with the built-in Navigation Tester.</li>
+              </ul>
+            </div>
+            <div class="feature-media">
+              <figure class="phone-frame">
+                <div class="phone-screen">
+                  <picture>
+                    <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/navigation-dark.webp" type="image/webp">
+                    <img src="assets/screenshots/navigation-light.webp" alt="Navigation Bridge screen showing active BLE dash bridge with OsmAnd+ and mapped turn-by-turn notification rules" width="780" height="1688" loading="lazy" decoding="async">
+                  </picture>
+                </div>
+              </figure>
+              <span class="feature-caption">Toolbox &bull; Turn-by-Turn Dash Bridge</span>
+            </div>
+          </article>
+          <!-- FEATURE_END: navigation -->
+
+          <!-- FEATURE_START: check-faults -->
+          <article class="feature-showcase" id="feature-check-faults">
+            <div class="feature-content">
+              <div class="feature-badges">
+                <span class="badge">Diagnostics</span>
+                <span class="badge badge-green">67-Code Offline Catalog</span>
+              </div>
+              <h3 class="feature-title">On-Demand Fault Reader &amp; Reference Guide</h3>
+              <p class="feature-summary">
+                Read active MBB fault codes without dealer equipment, retain captured session faults so pop-on-read
+                codes are never lost, and browse the full NextGen fault dictionary offline.
+              </p>
+              <ul class="feature-points">
+                <li>Decodes numeric fault codes into human-readable subsystem badges, severity levels, MBB symbols, and guidance.</li>
+                <li>Safe manual-only querying so background polling never drains the MBB&rsquo;s pop-on-read fault queue.</li>
+                <li>Search all 67 documented NextGen fault codes anytime&mdash;even while disconnected from the bike.</li>
+              </ul>
+            </div>
+            <div class="feature-media">
+              <figure class="phone-frame">
+                <div class="phone-screen">
+                  <picture>
+                    <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/check-faults-dark.webp" type="image/webp">
+                    <img src="assets/screenshots/check-faults-light.webp" alt="Check Faults screen decoding fault #29 HVIL Open Fault with subsystem, severity badge, and 67-code offline reference" width="780" height="1688" loading="lazy" decoding="async">
+                  </picture>
+                </div>
+              </figure>
+              <span class="feature-caption">Diagnostics &bull; Fault Reader &amp; Catalog</span>
+            </div>
+          </article>
+          <!-- FEATURE_END: check-faults -->
+
+          <!-- FEATURE_START: view-logs -->
+          <article class="feature-showcase" id="feature-view-logs">
+            <div class="feature-content">
+              <div class="feature-badges">
+                <span class="badge">Black-Box Logs</span>
+                <span class="badge badge-green">On-Device Binary Decoder</span>
+              </div>
+              <h3 class="feature-title">MBB &amp; BMS Binary Log Puller &amp; Inspector</h3>
+              <p class="feature-summary">
+                Pull raw binary diagnostic logs from your Main Bike Board and Battery Management System over BLE and
+                decode thousands of structured events right on your device.
+              </p>
+              <ul class="feature-points">
+                <li>Inspect pack voltages, cell mV deltas, contactor precharge, motor RPM, torque limits, and thermal snapshots.</li>
+                <li>Full-text payload search, event-type chips, Raw/Hex inspector, and automated Scheduled Log pulls.</li>
+                <li>Export raw <code>.bin</code> or decoded logs locally, or optionally sync deltas to <code>zerologs.bike</code>.</li>
+              </ul>
+            </div>
+            <div class="feature-media">
+              <figure class="phone-frame">
+                <div class="phone-screen">
+                  <picture>
+                    <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/view-logs-dark.webp" type="image/webp">
+                    <img src="assets/screenshots/view-logs-light.webp" alt="View Logs screen displaying decoded MBB Header and Fast Periodic Status binary records with voltage, current, and RPM" width="780" height="1688" loading="lazy" decoding="async">
+                  </picture>
+                </div>
+              </figure>
+              <span class="feature-caption">Diagnostics &bull; Decoded MBB &amp; BMS Logs</span>
+            </div>
+          </article>
+          <!-- FEATURE_END: view-logs -->
+
+          <!-- FEATURE_START: telematics -->
+          <article class="feature-showcase" id="feature-telematics">
+            <div class="feature-content">
+              <div class="feature-badges">
+                <span class="badge">Rider Privacy</span>
+                <span class="badge badge-green">100% Offline</span>
+              </div>
+              <h3 class="feature-title">Starcom Cellular Telematics Privacy Control</h3>
+              <p class="feature-summary">
+                Take direct control of your motorcycle&rsquo;s onboard cellular tracking module. Audit current
+                registration state and enable or disable Starcom telematics directly over BLE.
+              </p>
+              <ul class="feature-points">
+                <li>Verify whether cellular telematics tracking is active or disabled on your MBB.</li>
+                <li>Toggle Starcom registration state locally without needing a cloud account or dealer visit.</li>
+                <li>Per-VIN preference and passcode stored exclusively with hardware-backed keystore encryption (AES-GCM).</li>
+              </ul>
+            </div>
+            <div class="feature-media">
+              <figure class="phone-frame">
+                <div class="phone-screen">
+                  <picture>
+                    <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/telematics-dark.webp" type="image/webp">
+                    <img src="assets/screenshots/telematics-light.webp" alt="Telematics Control screen showing cellular telematics tracking disabled with VIN and Starcom passcode status" width="780" height="1688" loading="lazy" decoding="async">
+                  </picture>
+                </div>
+              </figure>
+              <span class="feature-caption">Privacy &bull; Cellular Telematics Control</span>
+            </div>
+          </article>
+          <!-- FEATURE_END: telematics -->
+
+          <!-- FEATURE_START: firmware-update -->
+          <article class="feature-showcase" id="feature-firmware-update">
+            <div class="feature-content">
+              <div class="feature-badges">
+                <span class="badge">Firmware Update</span>
+                <span class="badge badge-amber">Offline .fup Sideload + Opt-In OTA</span>
+              </div>
+              <h3 class="feature-title">Verified Multi-ECU Firmware Updates</h3>
+              <p class="feature-summary">
+                Keep your BMS packs and Main Bike Board up to date with deterministic safety checks, cryptographic
+                package verification, and full offline <code>.fup</code> bundle sideloading.
+              </p>
+              <ul class="feature-points">
+                <li>Smart ECU sequencing updates BMS packs first and MBB last, enforcing 6 pre-flight safety gates before flashing.</li>
+                <li>Validates SHA-512 digests and embedded <code>ZERO-MT</code> ECDSA signatures locally prior to BLE transfer.</li>
+                <li>Sideload <code>.fup</code> archives completely offline, or opt in to one-tap Zero Cloud update checks without an account.</li>
+              </ul>
+            </div>
+            <div class="feature-media">
+              <figure class="phone-frame">
+                <div class="phone-screen">
+                  <picture>
+                    <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/firmware-update-dark.webp" type="image/webp">
+                    <img src="assets/screenshots/firmware-update-light.webp" alt="Firmware Update screen showing MBB and BMS ECU inventory, update targets, and opt-in Zero Cloud check toggle" width="780" height="1688" loading="lazy" decoding="async">
+                  </picture>
+                </div>
+              </figure>
+              <span class="feature-caption">Toolbox &bull; Safe Multi-ECU Flashing</span>
+            </div>
+          </article>
+          <!-- FEATURE_END: firmware-update -->
+
+          <!-- FEATURES_LIST_END -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Supported Motorcycles Lineup
+         ====================================================================== -->
+    <section id="models" class="section" aria-labelledby="models-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Compatibility</p>
+          <h2 id="models-heading" class="section-title">Designed for NextGen Zero Motorcycles</h2>
+          <p class="section-subtitle">
+            Supports Cypher III and Cypher III+ motorcycles communicating over Bluetooth Low Energy (Telit Terminal I/O),
+            with factory-colorized silhouettes built directly into the app.
+          </p>
+        </div>
+
+        <div class="models-grid">
+          <div class="model-card">
+            <div class="model-thumb">
+              <img src="assets/bikes/srf.webp" alt="Zero SR/F and SR/S silhouette in Riviera Cyan" width="1360" height="850" loading="lazy" decoding="async">
+            </div>
+            <h3>Zero SR/F, SR/S &amp; SR</h3>
+            <p>Streetfighter &amp; sport-touring flagship platforms (MY2019+ Cypher III / III+).</p>
+          </div>
+
+          <div class="model-card">
+            <div class="model-thumb">
+              <img src="assets/bikes/dsrx.webp" alt="Zero DSR/X silhouette in Sage" width="1360" height="886" loading="lazy" decoding="async">
+            </div>
+            <h3>Zero DSR/X &amp; DSR</h3>
+            <p>Adventure &amp; dual-sport platforms including Bosch Off-Road MTC modes.</p>
+          </div>
+
+          <div class="model-card">
+            <div class="model-thumb">
+              <img src="assets/bikes/s.webp" alt="Zero S silhouette in Boardwalk Red" width="1360" height="850" loading="lazy" decoding="async">
+            </div>
+            <h3>Zero S, DS, FX &amp; FXE</h3>
+            <p>Cypher III street, dual-sport, and supermoto models with BLE TIO support.</p>
+          </div>
+
+          <div class="model-card">
+            <div class="model-thumb">
+              <img src="assets/bikes/xe.webp" alt="Zero XE silhouette in Storm Orange" width="1360" height="996" loading="lazy" decoding="async">
+            </div>
+            <h3>X-Line &amp; Urban Series</h3>
+            <p>Artwork &amp; protocol foundations ready for XE, XB, and LS1 silhouettes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Privacy Architecture & Quarantined Opt-In Networking
+         ====================================================================== -->
+    <section id="privacy" class="section" aria-labelledby="privacy-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Privacy Architecture</p>
+          <h2 id="privacy-heading" class="section-title">Zero silent connections. Strict host allowlist.</h2>
+          <p class="section-subtitle">
+            There is no subZero telemetry server. By default, the app makes <strong>zero</strong> network
+            calls. Even this website uses zero JavaScript, zero cookies, and zero external font CDNs.
+          </p>
+        </div>
+
+        <div class="privacy-panel">
+          <div class="privacy-highlights">
+            <div class="privacy-item">
+              <h3>On-Device Ownership</h3>
+              <p>
+                Rides, diagnostic logs, and preferences stay in app-private storage with OS cloud backup
+                disabled by default.
+              </p>
+            </div>
+            <div class="privacy-item">
+              <h3>Hardware-Backed Secrets</h3>
+              <p>
+                Optional tokens, API keys, and Starcom passcodes are encrypted at rest in the device&rsquo;s
+                hardware-backed keystore (AES-GCM) and never written to logs.
+              </p>
+            </div>
+            <div class="privacy-item">
+              <h3>Automatic Export Redaction</h3>
+              <p>
+                Whenever you export app diagnostic logs or BLE packet captures to share, subZero automatically scrubs
+                VINs, MAC addresses, coordinates, emails, and license keys.
+              </p>
+            </div>
+          </div>
+
+          <h3 class="allowlist-heading">Quarantined Opt-In HTTPS Integrations (Disabled by Default)</h3>
+          <div class="allowlist-grid">
+            <div class="allowlist-card">
+              <div class="allowlist-card-top">
+                <strong>Zero Cloud &amp; Starcom</strong>
+                <span class="allowlist-host">api-us / api-eu-cypherstore-prod.zeromotorcycles.com</span>
+              </div>
+              <p>Only when you sign in under Accounts to manage your Zero profile, Cypher entitlements, or remote Starcom state.</p>
+            </div>
+
+            <div class="allowlist-card">
+              <div class="allowlist-card-top">
+                <strong>Online Firmware Checks</strong>
+                <span class="allowlist-host">api.cloud.zeromotorcycles.com</span>
+              </div>
+              <p>Only when you enable online checks in Firmware Update to check/download official <code>.fup</code> bundles. Post-flash reports are never uploaded.</p>
+            </div>
+
+            <div class="allowlist-card">
+              <div class="allowlist-card-top">
+                <strong>ZeroLogs Backup</strong>
+                <span class="allowlist-host">api.zerologs.bike</span>
+              </div>
+              <p>Only when you configure your personal <code>zerologs.bike</code> API key to back up MBB/BMS binary log deltas.</p>
+            </div>
+
+            <div class="allowlist-card">
+              <div class="allowlist-card-top">
+                <strong>Online Street Basemaps</strong>
+                <span class="allowlist-host">tile.openstreetmap.org</span>
+              </div>
+              <p>Only when Online Maps is enabled in Settings to render street tiles behind saved ride routes (no bike or user IDs sent).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Get subZero — Marketplace Pre-Registration Badges
+         (See docs/website-guide.md to update badges when listings go live)
+         ====================================================================== -->
+    <section id="get-subzero" class="section" aria-labelledby="get-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Get subZero</p>
+          <h2 id="get-heading" class="section-title">Ready to ride with subZero?</h2>
+          <p class="section-subtitle">
+            We are just about to launch the Android test group. Pre-register below to join early testing or get
+            notified when official store releases go live.
+          </p>
+        </div>
+
+        <div class="get-panel">
+          <!-- STORE_BADGES_START -->
+          <div class="store-badges-row">
+            <div class="store-badge-slot">
+              <a class="store-badge-link" href="https://forms.gle/kG9uXKUHrEbk5Pj57" target="_blank" rel="noopener noreferrer" aria-label="Pre-register on Google Play (opens Expression of Interest form)">
+                <img class="store-badge-img" src="assets/brand/google-play-preregister.svg" alt="Pre-register on Google Play" width="156" height="48" loading="lazy" decoding="async">
+              </a>
+              <span class="store-badge-caption">Android 10+ &bull; Test group launching soon</span>
+            </div>
+
+            <div class="store-badge-slot">
+              <div class="store-badge-disabled" role="img" aria-label="Pre-register on the App Store — Planned, nothing available on iOS yet">
+                <img class="store-badge-img" src="assets/brand/app-store-preregister-gray.svg" alt="" width="142" height="48" loading="lazy" decoding="async">
+              </div>
+              <span class="store-badge-caption store-badge-caption-muted">iOS planned &bull; Nothing available yet</span>
+            </div>
+          </div>
+          <!-- STORE_BADGES_END -->
+
+          <p class="get-panel-note">
+            Pre-registration currently opens our brief
+            <a href="https://forms.gle/kG9uXKUHrEbk5Pj57" target="_blank" rel="noopener noreferrer">Expression of Interest form</a>.
+            You can also follow release progress and talk with other riders on
+            <a href="https://github.com/subzero-app/subzero-app.github.io/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       Footer
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-dark.svg" type="image/svg+xml">
+            <img class="brand-logo" src="assets/brand/logo-light.svg" alt="subZero" width="200" height="103">
+          </picture>
+          <p>Copyright &copy; 2026 by Openwall Pty Ltd</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer">
+          <a href="https://subzero.openwall.com.au/policies/privacy">
+            <svg class="footer-link-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+              <path d="M8 1.6L2.8 3.8v4.3c0 3.4 2.2 6.3 5.2 7.4 3-1.1 5.2-4 5.2-7.4V3.8L8 1.6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M5.7 8.1l1.6 1.6 3.1-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Privacy Policy</span>
+          </a>
+          <a href="https://github.com/subzero-app/subzero-app.github.io/discussions" target="_blank" rel="noopener noreferrer">
+            <svg class="footer-link-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+              <path d="M2.5 3.2h11a1 1 0 0 1 1 1v6.2a1 1 0 0 1-1 1H6.2L2.8 14v-2.6h-.3a1 1 0 0 1-1-1V4.2a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+            <span>Discussions</span>
+          </a>
+          <a href="https://github.com/subzero-app/subzero-app.github.io/issues" target="_blank" rel="noopener noreferrer">
+            <svg class="footer-link-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+              <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="8" cy="8" r="1.7" fill="currentColor"/>
+            </svg>
+            <span>Issue Tracker</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="footer-disclaimer">
+        <div class="footer-legal-item">
+          <strong class="footer-legal-heading">Project &amp; Infrastructure</strong>
+          <p>
+            subZero is developed by an independent individual, not a company. Package namespace
+            (<code>au.com.openwall.subzero</code>) and hosting infrastructure are kindly provided by
+            <strong>Openwall Pty Ltd</strong> in support of these efforts.
+          </p>
+        </div>
+
+        <div class="footer-legal-item">
+          <strong class="footer-legal-heading">Non-Affiliation Disclaimer</strong>
+          <p>
+            subZero is an independent project and is not affiliated with, sponsored by, or endorsed by
+            Zero Motorcycles Inc.
+          </p>
+        </div>
+
+        <div class="footer-legal-item">
+          <strong class="footer-legal-heading">Trademarks</strong>
+          <p>
+            Zero Motorcycles, Cypher, SR/F, SR/S, DSR/X, and related model names are trademarks of Zero
+            Motorcycles Inc. Google Play and the Google Play logo are trademarks of Google LLC. Apple, the
+            Apple logo, and App Store are trademarks of Apple Inc., registered in the U.S. and other
+            countries and regions.
+          </p>
+        </div>
+
+        <div class="footer-legal-item">
+          <strong class="footer-legal-heading">Map Attribution</strong>
+          <p>
+            Optional online street map tiles are provided by OpenStreetMap contributors
+            (<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">&copy; OpenStreetMap contributors</a>).
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

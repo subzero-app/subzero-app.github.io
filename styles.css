@@ -1,0 +1,1408 @@
+/* ==========================================================================
+   subZero Landing Page Stylesheet (Pure CSS3 — Zero JavaScript)
+   Palette mapped 1:1 from app/src/main/java/au/com/openwall/subzero/ui/theme/Color.kt
+   Respects browser/OS theme via prefers-color-scheme (Glacier Light / Electric Dark)
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* --- SubZero Glacier Palette (Light Theme Default) --- */
+  --sz-bg: #F2F6FA;
+  --sz-surface: #FFFFFF;
+  --sz-surface-variant: #E8EFF7;
+  --sz-header-bg: rgba(242, 246, 250, 0.88);
+  --sz-card-bg: rgba(255, 255, 255, 0.89);
+  --sz-card-solid: #FFFFFF;
+  --sz-subtle-surface: rgba(237, 242, 248, 0.92);
+  --sz-subtle-surface-strong: #E1EBF5;
+  --sz-code-bg: #F3F7FB;
+
+  --sz-card-border: #D5E0EC;
+  --sz-subtle-border: #C8D6E5;
+  --sz-divider: #DCE5F0;
+
+  --sz-text-strong: #091322;
+  --sz-text-primary: #0F1B2D;
+  --sz-text-secondary: #47586E;
+  --sz-text-muted: #5C6F87;
+
+  --sz-cyan: #006E8A;
+  --sz-cyan-soft: rgba(0, 110, 138, 0.12);
+  --sz-cyan-border: rgba(0, 110, 138, 0.30);
+  --sz-blue: #005FA3;
+  --sz-amber: #B45309;
+  --sz-amber-soft: rgba(180, 83, 9, 0.12);
+  --sz-green: #0F7B40;
+  --sz-green-soft: rgba(15, 123, 64, 0.12);
+  --sz-red: #C92A2A;
+
+  --sz-btn-primary-bg: #007694;
+  --sz-btn-primary-hover: #005F78;
+  --sz-btn-primary-fg: #FFFFFF;
+  --sz-btn-secondary-bg: rgba(255, 255, 255, 0.94);
+  --sz-btn-secondary-border: #006E8A;
+  --sz-btn-secondary-hover-bg: rgba(0, 110, 138, 0.10);
+  --sz-shadow-btn-primary: 0 8px 20px rgba(0, 118, 148, 0.26), 0 2px 6px rgba(15, 27, 45, 0.08);
+  --sz-shadow-btn-secondary: 0 4px 14px rgba(0, 110, 138, 0.12), 0 1px 3px rgba(15, 27, 45, 0.06);
+
+  --sz-shadow-card: 0 10px 28px rgba(15, 27, 45, 0.06), 0 1px 4px rgba(15, 27, 45, 0.03);
+  --sz-shadow-phone: 0 22px 48px rgba(15, 27, 45, 0.18), 0 4px 14px rgba(15, 27, 45, 0.08);
+  --sz-phone-bezel: #1B2636;
+  --sz-phone-rim: #3A4D66;
+
+  /* Background motorcycle studio lighting (Light) */
+  --sz-stage-glow-1: rgba(0, 110, 138, 0.15);
+  --sz-stage-glow-2: rgba(209, 224, 240, 0.50);
+  --sz-stage-scrim-top: rgba(242, 246, 250, 0.52);
+  --sz-stage-scrim-mid: rgba(242, 246, 250, 0.65);
+  --sz-stage-scrim-bottom: rgba(242, 246, 250, 0.86);
+  --sz-bike-ambient-opacity: 0.34;
+  --sz-wheel-shadow: rgba(15, 27, 45, 0.20);
+
+  /* Layout & Typography */
+  --sz-font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --sz-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --sz-max-width: 1180px;
+  --sz-radius-card: 18px;
+  --sz-radius-pill: 999px;
+  --sz-radius-btn: 10px;
+
+  /* Background gallery timing: 7 models * 7s = 49s loop */
+  --gallery-cycle: 49s;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* --- SubZero Electric Palette (Dark Theme) --- */
+    --sz-bg: #0D0E12;
+    --sz-surface: #13151A;
+    --sz-surface-variant: #1E2129;
+    --sz-header-bg: rgba(13, 14, 18, 0.86);
+    --sz-card-bg: rgba(16, 21, 31, 0.85);
+    --sz-card-solid: #10151F;
+    --sz-subtle-surface: rgba(20, 28, 41, 0.90);
+    --sz-subtle-surface-strong: #1C2638;
+    --sz-code-bg: #0A0E16;
+
+    --sz-card-border: #222D40;
+    --sz-subtle-border: #2B384E;
+    --sz-divider: #20293A;
+
+    --sz-text-strong: #F4F8FF;
+    --sz-text-primary: #EAF0FA;
+    --sz-text-secondary: #93A6C2;
+    --sz-text-muted: #788CA8;
+
+    --sz-cyan: #00E5FF;
+    --sz-cyan-soft: rgba(0, 229, 255, 0.12);
+    --sz-cyan-border: rgba(0, 229, 255, 0.32);
+    --sz-blue: #00B0FF;
+    --sz-amber: #FF9100;
+    --sz-amber-soft: rgba(255, 145, 0, 0.14);
+    --sz-green: #00E676;
+    --sz-green-soft: rgba(0, 230, 118, 0.14);
+    --sz-red: #FF5252;
+
+    --sz-btn-primary-bg: #00E5FF;
+    --sz-btn-primary-hover: #52EEFF;
+    --sz-btn-primary-fg: #090D16;
+    --sz-btn-secondary-bg: rgba(0, 229, 255, 0.06);
+    --sz-btn-secondary-border: rgba(0, 229, 255, 0.62);
+    --sz-btn-secondary-hover-bg: rgba(0, 229, 255, 0.15);
+    --sz-shadow-btn-primary: 0 8px 24px rgba(0, 229, 255, 0.22), 0 2px 8px rgba(0, 0, 0, 0.45);
+    --sz-shadow-btn-secondary: 0 6px 18px rgba(0, 0, 0, 0.38);
+
+    --sz-shadow-card: 0 14px 34px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.24);
+    --sz-shadow-phone: 0 26px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(0, 229, 255, 0.10);
+    --sz-phone-bezel: #090C12;
+    --sz-phone-rim: #273449;
+
+    /* Background motorcycle studio lighting (Dark) */
+    --sz-stage-glow-1: rgba(0, 229, 255, 0.13);
+    --sz-stage-glow-2: rgba(66, 80, 102, 0.30);
+    --sz-stage-scrim-top: rgba(13, 14, 18, 0.44);
+    --sz-stage-scrim-mid: rgba(13, 14, 18, 0.60);
+    --sz-stage-scrim-bottom: rgba(13, 14, 18, 0.84);
+    --sz-bike-ambient-opacity: 0.42;
+    --sz-wheel-shadow: rgba(0, 0, 0, 0.58);
+  }
+}
+
+/* --- Base & Reset --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--sz-bg);
+  color: var(--sz-text-primary);
+  font-family: var(--sz-font-sans);
+  line-height: 1.6;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: transparent;
+  color: var(--sz-text-primary);
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--sz-cyan);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--sz-cyan-border);
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    text-decoration-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--sz-cyan);
+  outline-offset: 3px;
+}
+
+a:not(.btn):not(.brand-link):focus-visible {
+  border-radius: 6px;
+}
+
+code {
+  font-family: var(--sz-font-mono);
+  font-size: 0.88em;
+  background-color: var(--sz-code-bg);
+  border: 1px solid var(--sz-subtle-border);
+  padding: 0.12em 0.42em;
+  border-radius: 6px;
+  color: var(--sz-text-strong);
+}
+
+/* Accessibility Skip Link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.65rem 1rem;
+  background-color: var(--sz-btn-primary-bg);
+  color: var(--sz-btn-primary-fg);
+  font-weight: 700;
+  border-radius: var(--sz-radius-btn);
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Fixed Ambient Background Motorcycle Gallery (Pure CSS Keyframes)
+   ========================================================================== */
+.bg-stage {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--sz-bg);
+}
+
+.bg-spotlight {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background:
+    radial-gradient(circle at 68% 38%, var(--sz-stage-glow-1) 0%, transparent 52%),
+    radial-gradient(ellipse at 65% 46%, var(--sz-stage-glow-2) 0%, transparent 62%);
+}
+
+.bg-bikes {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(94vw, 980px);
+  height: min(62vh, 620px);
+  transform: translate(-50%, -48%);
+  opacity: var(--sz-bike-ambient-opacity);
+}
+
+.bg-bikes::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 4%;
+  height: 36px;
+  background: radial-gradient(ellipse at center, var(--sz-wheel-shadow) 0%, transparent 72%);
+}
+
+.bg-slide {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  will-change: opacity, transform;
+  animation: bikeCrossfade var(--gallery-cycle) infinite ease-in-out;
+}
+
+.bg-slide img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Perpetual phase-locked negative delays (7 slides * 7s = 49s, -1.2s initial phase) */
+.bg-slide:nth-child(1) { animation-delay: -1.2s; }
+.bg-slide:nth-child(2) { animation-delay: -43.2s; }
+.bg-slide:nth-child(3) { animation-delay: -36.2s; }
+.bg-slide:nth-child(4) { animation-delay: -29.2s; }
+.bg-slide:nth-child(5) { animation-delay: -22.2s; }
+.bg-slide:nth-child(6) { animation-delay: -15.2s; }
+.bg-slide:nth-child(7) { animation-delay: -8.2s; }
+
+@keyframes bikeCrossfade {
+  0% {
+    opacity: 0;
+    transform: scale(0.965) translate3d(18px, 0, 0);
+  }
+  2.45% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  14.28% {
+    opacity: 1;
+    transform: scale(1.025) translate3d(-12px, 0, 0);
+  }
+  16.73% {
+    opacity: 0;
+    transform: scale(1.04) translate3d(-22px, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.965) translate3d(18px, 0, 0);
+  }
+}
+
+.bg-scrim {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(
+    180deg,
+    var(--sz-stage-scrim-top) 0%,
+    var(--sz-stage-scrim-mid) 48%,
+    var(--sz-stage-scrim-bottom) 100%
+  );
+}
+
+/* ==========================================================================
+   Layout Container & Sticky Top Navigation
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: var(--sz-max-width);
+  margin: 0 auto;
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--sz-header-bg);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--sz-card-border);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.5rem;
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.brand-link:hover {
+  text-decoration: none;
+}
+
+.brand-logo {
+  height: 30px;
+  width: auto;
+}
+
+.header-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.header-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0.25rem 0.52rem;
+  border-radius: 8px;
+  color: var(--sz-text-primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.header-nav a:hover {
+  background-color: var(--sz-cyan-soft);
+  color: var(--sz-cyan);
+  text-decoration: none;
+}
+
+.header-nav a.header-cta {
+  margin-left: 0.15rem;
+  padding: 0.25rem 0.68rem;
+  background-color: var(--sz-btn-primary-bg);
+  color: var(--sz-btn-primary-fg);
+  font-weight: 700;
+}
+
+.header-nav a.header-cta:hover {
+  background-color: var(--sz-btn-primary-hover);
+  color: var(--sz-btn-primary-fg);
+}
+
+.header-status {
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+  padding-left: 0.95rem;
+  border-left: 1px solid var(--sz-divider);
+  color: var(--sz-text-muted);
+  font-family: var(--sz-font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--sz-green);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Hero Section & Synchronized Model Showcase Stage
+   ========================================================================== */
+.hero {
+  padding-top: clamp(2rem, 5vw, 4.25rem);
+  padding-bottom: clamp(2.5rem, 6vw, 4.75rem);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+}
+
+.hero-eyebrow {
+  margin: 0;
+  padding: 0.08rem 0 0.08rem 0.7rem;
+  border-left: 3px solid var(--sz-cyan);
+  font-family: var(--sz-font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sz-text-secondary);
+}
+
+.hero-title {
+  margin: 0;
+  font-size: clamp(2.05rem, 5.6vw, 3.55rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--sz-text-strong);
+  font-weight: 800;
+}
+
+.hero-title .accent {
+  color: var(--sz-cyan);
+}
+
+.hero-slogan {
+  margin: -0.35rem 0 0;
+  font-size: clamp(1.08rem, 2.4vw, 1.3rem);
+  font-weight: 700;
+  color: var(--sz-text-strong);
+}
+
+.hero-lead {
+  margin: 0;
+  max-width: 58ch;
+  font-size: clamp(1rem, 2vw, 1.12rem);
+  color: var(--sz-text-secondary);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  width: 100%;
+  padding-top: 0.35rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.72rem 1.4rem;
+  border-radius: var(--sz-radius-btn);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
+}
+
+.btn:hover {
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.btn:hover .btn-icon {
+  transform: translateY(2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background-color: var(--sz-btn-primary-bg);
+  color: var(--sz-btn-primary-fg);
+  border: 1.5px solid transparent;
+  box-shadow: var(--sz-shadow-btn-primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--sz-btn-primary-hover);
+  color: var(--sz-btn-primary-fg);
+}
+
+.btn-secondary {
+  background-color: var(--sz-btn-secondary-bg);
+  color: var(--sz-cyan);
+  border: 1.5px solid var(--sz-btn-secondary-border);
+  box-shadow: var(--sz-shadow-btn-secondary);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.btn-secondary:hover {
+  background-color: var(--sz-btn-secondary-hover-bg);
+  border-color: var(--sz-cyan);
+  color: var(--sz-cyan);
+}
+
+/* Non-interactive engineering guarantees checklist (clearly distinct from buttons) */
+.hero-guarantees {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.52rem 1.65rem;
+  width: 100%;
+  list-style: none;
+  padding: 1.05rem 0 0;
+  margin: 0.35rem 0 0;
+  border-top: 1px solid var(--sz-divider);
+}
+
+.hero-guarantees li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--sz-text-secondary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.guarantee-check {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--sz-green);
+}
+
+/* Quiet ambient backdrop caption (non-interactive, unboxed) */
+.model-stage-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding-top: 0.25rem;
+  color: var(--sz-text-muted);
+}
+
+.model-stage-meta {
+  font-family: var(--sz-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sz-text-muted);
+}
+
+.model-ticker {
+  display: grid;
+  font-family: var(--sz-font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--sz-text-secondary);
+}
+
+.model-ticker span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  animation: labelCrossfade var(--gallery-cycle) infinite ease-in-out;
+}
+
+.model-ticker span:nth-child(1) { animation-delay: -1.2s; }
+.model-ticker span:nth-child(2) { animation-delay: -43.2s; }
+.model-ticker span:nth-child(3) { animation-delay: -36.2s; }
+.model-ticker span:nth-child(4) { animation-delay: -29.2s; }
+.model-ticker span:nth-child(5) { animation-delay: -22.2s; }
+.model-ticker span:nth-child(6) { animation-delay: -15.2s; }
+.model-ticker span:nth-child(7) { animation-delay: -8.2s; }
+
+@keyframes labelCrossfade {
+  0%, 1.4% { opacity: 0; transform: translateY(4px); }
+  2.8%, 13.8% { opacity: 1; transform: translateY(0); }
+  15.4%, 100% { opacity: 0; transform: translateY(-4px); }
+}
+
+/* Hero Phones Composition */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.hero-phones {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 460px;
+}
+
+.hero-phone-primary {
+  width: min(74vw, 290px);
+  z-index: 2;
+}
+
+.hero-phone-secondary {
+  display: none;
+}
+
+/* ==========================================================================
+   CSS Phone Bezel Frame (Realistic, Responsive, Zero Layout Shift)
+   ========================================================================== */
+.phone-frame {
+  margin: 0;
+  padding: 9px;
+  border-radius: 34px;
+  background-color: var(--sz-phone-bezel);
+  border: 1.5px solid var(--sz-phone-rim);
+  box-shadow: var(--sz-shadow-phone);
+}
+
+.phone-screen {
+  border-radius: 25px;
+  overflow: hidden;
+  background-color: var(--sz-card-solid);
+  aspect-ratio: 780 / 1688;
+}
+
+.phone-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   Section Headers & Core Pillars
+   ========================================================================== */
+.section {
+  scroll-margin-top: 4.5rem;
+  padding-top: clamp(2.5rem, 6vw, 4.75rem);
+  padding-bottom: clamp(2.5rem, 6vw, 4.75rem);
+}
+
+.section-header {
+  max-width: 68ch;
+  margin: 0 auto clamp(2rem, 4vw, 3rem);
+  text-align: center;
+}
+
+.section-kicker {
+  margin: 0 0 0.45rem;
+  font-family: var(--sz-font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sz-text-muted);
+}
+
+.section-title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.65rem, 4vw, 2.45rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--sz-text-strong);
+}
+
+.section-subtitle {
+  margin: 0;
+  font-size: clamp(0.98rem, 1.9vw, 1.08rem);
+  color: var(--sz-text-secondary);
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.pillar-card {
+  background-color: var(--sz-card-bg);
+  border: 1px solid var(--sz-card-border);
+  border-top: 2px solid var(--sz-subtle-border);
+  border-radius: var(--sz-radius-card);
+  padding: 1.35rem 1.4rem;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.pillar-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.55rem;
+}
+
+.pillar-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: var(--sz-text-secondary);
+}
+
+.pillar-card h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  color: var(--sz-text-strong);
+}
+
+.pillar-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--sz-text-secondary);
+}
+
+/* ==========================================================================
+   Highlighted Features & Application Screenshots Showcase
+   (Add, reorder, or remove <article class="feature-showcase"> blocks freely)
+   ========================================================================== */
+.features-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3.5vw, 2.5rem);
+}
+
+.feature-showcase {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: center;
+  background-color: var(--sz-card-bg);
+  border: 1px solid var(--sz-card-border);
+  border-radius: calc(var(--sz-radius-card) + 4px);
+  padding: clamp(1.35rem, 3.5vw, 2.4rem);
+  box-shadow: var(--sz-shadow-card);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.feature-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+/* Non-interactive editorial rubric & status overline (never pill/chip buttons) */
+.feature-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.6rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-family: var(--sz-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sz-text-muted);
+}
+
+.badge:first-child:not(:last-child)::after {
+  content: "/";
+  margin-left: 0.55rem;
+  color: var(--sz-subtle-border);
+  font-weight: 400;
+}
+
+.badge-green {
+  color: var(--sz-green);
+}
+
+.badge-green::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--sz-green);
+  flex-shrink: 0;
+}
+
+.badge-amber {
+  color: var(--sz-amber);
+}
+
+.badge-amber::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--sz-amber);
+  flex-shrink: 0;
+}
+
+.feature-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  line-height: 1.22;
+  color: var(--sz-text-strong);
+}
+
+.feature-summary {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--sz-text-secondary);
+}
+
+.feature-points {
+  margin: 0.15rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.feature-points li {
+  position: relative;
+  padding-left: 1.45rem;
+  font-size: 0.94rem;
+  color: var(--sz-text-primary);
+}
+
+.feature-points li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--sz-cyan);
+  font-weight: 700;
+}
+
+.feature-media {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.feature-media .phone-frame {
+  width: min(76vw, 276px);
+}
+
+.feature-caption {
+  font-size: 0.8rem;
+  color: var(--sz-text-muted);
+  text-align: center;
+}
+
+/* ==========================================================================
+   Supported Motorcycles & Model Lineup Grid
+   ========================================================================== */
+.models-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+}
+
+.model-card {
+  background-color: var(--sz-card-bg);
+  border: 1px solid var(--sz-card-border);
+  border-radius: var(--sz-radius-card);
+  padding: 1.1rem 1.15rem;
+  box-shadow: var(--sz-shadow-card);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.model-thumb {
+  height: 128px;
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 50% 48%, var(--sz-stage-glow-2) 0%, transparent 68%),
+    var(--sz-subtle-surface);
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.model-thumb img {
+  max-height: 100%;
+  width: auto;
+  object-fit: contain;
+}
+
+.model-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--sz-text-strong);
+}
+
+.model-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--sz-text-secondary);
+}
+
+/* ==========================================================================
+   Privacy & Quarantined Opt-In Architecture
+   ========================================================================== */
+.privacy-panel {
+  background-color: var(--sz-card-bg);
+  border: 1px solid var(--sz-card-border);
+  border-radius: calc(var(--sz-radius-card) + 4px);
+  padding: clamp(1.35rem, 3.5vw, 2.4rem);
+  box-shadow: var(--sz-shadow-card);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.privacy-highlights {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.privacy-item {
+  padding: 1rem 1.15rem;
+  border-radius: 6px 14px 14px 6px;
+  background-color: var(--sz-subtle-surface);
+  border: 1px solid var(--sz-divider);
+  border-left: 3px solid var(--sz-subtle-border);
+}
+
+.privacy-item h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.98rem;
+  color: var(--sz-text-strong);
+}
+
+.privacy-item p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--sz-text-secondary);
+}
+
+.allowlist-heading {
+  margin: 0 0 0.85rem;
+  font-size: 1.05rem;
+  color: var(--sz-text-strong);
+}
+
+.allowlist-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+.allowlist-card {
+  padding: 0.95rem 1.1rem;
+  border-radius: 14px;
+  background-color: var(--sz-code-bg);
+  border: 1px solid var(--sz-subtle-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.allowlist-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.allowlist-card strong {
+  color: var(--sz-text-strong);
+  font-size: 0.94rem;
+}
+
+.allowlist-host {
+  font-family: var(--sz-font-mono);
+  font-size: 0.76rem;
+  color: var(--sz-text-secondary);
+  background-color: var(--sz-subtle-surface);
+  border: 1px solid var(--sz-divider);
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  word-break: break-all;
+}
+
+.allowlist-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--sz-text-secondary);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+/* ==========================================================================
+   Get subZero — Official Marketplace Pre-Register Badges
+   (Equal 48px height & >= 1/4-height clear space per Google Play & Apple specs)
+   ========================================================================== */
+.get-panel {
+  max-width: 720px;
+  margin: 0 auto;
+  background-color: var(--sz-card-bg);
+  border: 1px solid var(--sz-card-border);
+  border-radius: calc(var(--sz-radius-card) + 4px);
+  padding: clamp(1.6rem, 4vw, 2.5rem);
+  box-shadow: var(--sz-shadow-card);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+}
+
+.store-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  /* Minimum clear space >= 12px (1/4 of 48px badge height) on all sides */
+  gap: 1.4rem 2rem;
+  padding: 0.35rem 0;
+}
+
+.store-badge-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.store-badge-link {
+  display: inline-block;
+  line-height: 0;
+  border-radius: 6px;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(15, 27, 45, 0.16);
+}
+
+.store-badge-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(15, 27, 45, 0.24);
+  text-decoration: none;
+}
+
+.store-badge-link:active {
+  transform: translateY(0);
+}
+
+/* Explicitly grayed-out, non-interactive Apple App Store badge */
+.store-badge-disabled {
+  display: inline-block;
+  line-height: 0;
+  border-radius: 6px;
+  opacity: 0.65;
+  filter: grayscale(100%);
+  cursor: not-allowed;
+  user-select: none;
+}
+
+.store-badge-img {
+  height: 48px;
+  width: auto;
+  display: block;
+}
+
+.store-badge-caption {
+  font-family: var(--sz-font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--sz-text-secondary);
+}
+
+.store-badge-caption-muted {
+  color: var(--sz-text-muted);
+  font-weight: 500;
+}
+
+.get-panel-note {
+  margin: 0;
+  max-width: 54ch;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--sz-divider);
+  font-size: 0.92rem;
+  color: var(--sz-text-secondary);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  margin-top: 2rem;
+  border-top: 1px solid var(--sz-card-border);
+  background-color: var(--sz-header-bg);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  padding: 2.25rem 0 calc(2.25rem + env(safe-area-inset-bottom));
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.footer-brand p {
+  margin: 0.6rem 0 0;
+  font-size: 0.88rem;
+  color: var(--sz-text-secondary);
+  max-width: 56ch;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  text-decoration: none;
+}
+
+.footer-links a span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--sz-cyan-border);
+  transition: text-decoration-color 0.18s ease;
+}
+
+.footer-links a:hover span {
+  text-decoration-color: currentColor;
+}
+
+.footer-link-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.footer-disclaimer {
+  margin-top: 1.5rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--sz-divider);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.95rem 2rem;
+  font-size: 0.8rem;
+  color: var(--sz-text-muted);
+}
+
+.footer-legal-heading {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-family: var(--sz-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--sz-text-secondary);
+}
+
+.footer-disclaimer p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Mobile-First -> Tablet -> Desktop)
+   ========================================================================== */
+
+/* Compact phones (< 520px): full-width stacked action buttons for clean alignment */
+@media (max-width: 519px) {
+  .hero-actions .btn {
+    width: 100%;
+  }
+}
+
+/* Multi-column guarantees checklist once viewport fits 2 columns comfortably */
+@media (min-width: 480px) {
+  .hero-guarantees {
+    grid-template-columns: repeat(2, minmax(0, max-content));
+  }
+}
+
+/* Tablets (>= 640px) */
+@media (min-width: 640px) {
+  .brand-logo {
+    height: 36px;
+  }
+
+  .header-inner {
+    gap: 0.65rem 1rem;
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+  }
+
+  .header-nav {
+    gap: 0.35rem;
+  }
+
+  .header-nav a {
+    min-height: 38px;
+    padding: 0.35rem 0.78rem;
+    font-size: 0.92rem;
+  }
+
+  .header-nav a.header-cta {
+    margin-left: 0.25rem;
+    padding: 0.35rem 0.92rem;
+  }
+
+  .container {
+    padding-left: max(1.5rem, env(safe-area-inset-left));
+    padding-right: max(1.5rem, env(safe-area-inset-right));
+  }
+
+  .pillars-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .privacy-highlights {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .allowlist-grid,
+  .footer-disclaimer {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop (>= 960px) */
+@media (min-width: 960px) {
+  .header-status {
+    display: inline-flex;
+  }
+
+  .brand-logo {
+    height: 44px;
+  }
+
+  .bg-bikes {
+    left: 62%;
+    width: min(68vw, 980px);
+    height: min(74vh, 660px);
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(360px, 0.88fr);
+    gap: 3rem;
+  }
+
+  .hero-phones {
+    min-height: 580px;
+    justify-content: flex-start;
+  }
+
+  .hero-phone-primary {
+    width: 272px;
+    position: relative;
+    z-index: 2;
+    transform: translateX(0);
+  }
+
+  .hero-phone-secondary {
+    display: block;
+    width: 248px;
+    position: absolute;
+    right: 0;
+    top: 38px;
+    z-index: 1;
+    opacity: 0.94;
+    transform: rotate(4deg);
+  }
+
+  /* Alternating 2-column feature showcase */
+  .feature-showcase {
+    grid-template-columns: minmax(0, 1.18fr) minmax(280px, 0.82fr);
+    gap: 3rem;
+  }
+
+  .feature-showcase:nth-child(even) {
+    grid-template-columns: minmax(280px, 0.82fr) minmax(0, 1.18fr);
+  }
+
+  .feature-showcase:nth-child(even) .feature-media {
+    order: -1;
+  }
+
+  .feature-media .phone-frame {
+    width: 286px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.4fr auto;
+    align-items: center;
+  }
+}
+
+/* Respect Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .bg-slide,
+  .model-ticker span {
+    animation: none;
+    opacity: 0;
+  }
+
+  .bg-slide:nth-child(1),
+  .model-ticker span:nth-child(1) {
+    opacity: 1;
+    transform: none;
+  }
+
+  .btn,
+  .btn-icon,
+  a {
+    transition: none;
+  }
+
+  .btn:hover,
+  .btn:hover .btn-icon,
+  .store-badge-link:hover {
+    transform: none;
+  }
+}
