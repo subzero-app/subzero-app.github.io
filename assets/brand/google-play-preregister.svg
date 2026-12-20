@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 40" width="156" height="48" role="img" aria-label="Pre-register on Google Play">
+  <defs>
+    <clipPath id="gp-prism">
+      <path d="M10.2,9.0 C10.2,7.6 11.7,6.75 12.9,7.45 L31.3,18.25 C32.5,18.95 32.5,21.05 31.3,21.75 L12.9,32.55 C11.7,33.25 10.2,32.4 10.2,31.0 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Official black badge container with #A6A6A6 keyline border -->
+  <rect width="130" height="40" rx="5" fill="#000000"/>
+  <rect x="0.5" y="0.5" width="129" height="39" rx="4.5" fill="none" stroke="#A6A6A6" stroke-width="0.9"/>
+
+  <!-- Official 4-color Google Play prism (Blue, Green, Red, Yellow) -->
+  <g clip-path="url(#gp-prism)">
+    <path fill="#4285F4" d="M9.5,6.5 L22.0,20.0 L9.5,33.5 Z"/>
+    <path fill="#34A853" d="M9.5,6.5 L25.6,16.0 L21.8,20.0 Z"/>
+    <path fill="#EA4335" d="M9.5,33.5 L21.8,20.0 L25.6,24.0 Z"/>
+    <path fill="#FBBC04" d="M25.35,16.15 L33.2,20.0 L25.35,23.85 L21.8,20.0 Z"/>
+  </g>
+
+  <!-- Official two-line English pre-registration lockup -->
+  <text x="40" y="13.2" fill="#FFFFFF" font-family="'Google Sans', Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="6.4" font-weight="500" letter-spacing="0.5">PRE-REGISTER ON</text>
+  <text x="40" y="28.6" fill="#FFFFFF" font-family="'Google Sans', 'Product Sans', Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="15.2" font-weight="500" letter-spacing="-0.15">Google Play</text>
+</svg>
